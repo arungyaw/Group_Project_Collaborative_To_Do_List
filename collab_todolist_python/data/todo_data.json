@@ -1,0 +1,30 @@
+{
+  "users": [
+    "Arun",
+    "default",
+    "pooja"
+  ],
+  "next_task_id": 4,
+  "tasks": [
+    {
+      "task_id": 2,
+      "title": "second task",
+      "category": "New task",
+      "assigned_to": "Arun",
+      "description": "",
+      "status": "pending",
+      "created_at": "2026-01-21T22:58:23Z",
+      "updated_at": "2026-01-21T22:58:23Z"
+    },
+    {
+      "task_id": 3,
+      "title": "New task",
+      "category": "suck it",
+      "assigned_to": "pooja",
+      "description": "",
+      "status": "completed",
+      "created_at": "2026-01-21T23:04:42Z",
+      "updated_at": "2026-01-21T23:04:57Z"
+    }
+  ]
+}

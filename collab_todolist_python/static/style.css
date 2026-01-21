@@ -1,0 +1,137 @@
+/* 
+  Minimal styling for the Collaborative To-Do List.
+  Purpose:
+  - Improve readability and visual structure
+  - Avoid heavy UI frameworks to keep focus on application logic
+*/
+
+body {
+    font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+    background-color: #f4f6fb;
+    color: #1f2937;
+    margin: 0;
+    padding: 24px;
+}
+
+h1 {
+    margin-bottom: 8px;
+}
+
+h2 {
+    margin-top: 0;
+    border-bottom: 1px solid #e5e7eb;
+    padding-bottom: 6px;
+}
+
+p {
+    color: #4b5563;
+}
+
+.row {
+    display: flex;
+    gap: 20px;
+    flex-wrap: wrap;
+    margin-bottom: 24px;
+}
+
+.box {
+    background: #ffffff;
+    border: 1px solid #e5e7eb;
+    border-radius: 10px;
+    padding: 16px;
+    min-width: 320px;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.04);
+}
+
+label {
+    display: block;
+    margin-top: 10px;
+    font-weight: 600;
+    font-size: 14px;
+}
+
+input,
+select {
+    width: 100%;
+    padding: 8px;
+    margin-top: 4px;
+    border-radius: 6px;
+    border: 1px solid #d1d5db;
+    background: #ffffff;
+}
+
+input:focus,
+select:focus {
+    outline: none;
+    border-color: #2563eb;
+}
+
+button {
+    margin-top: 12px;
+    padding: 8px 12px;
+    border-radius: 6px;
+    border: 1px solid #2563eb;
+    background: #2563eb;
+    color: white;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+button:hover {
+    background: #1e40af;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    background: white;
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+th {
+    background: #f1f5f9;
+    text-align: left;
+    padding: 10px;
+    font-size: 13px;
+    color: #374151;
+}
+
+td {
+    padding: 10px;
+    border-top: 1px solid #e5e7eb;
+    vertical-align: top;
+}
+
+form.inline {
+    display: inline;
+}
+
+.msg {
+    margin: 12px 0;
+    padding: 10px;
+    border-radius: 6px;
+    font-size: 14px;
+}
+
+.success {
+    background: #ecfdf5;
+    border: 1px solid #10b981;
+    color: #065f46;
+}
+
+.error {
+    background: #fef2f2;
+    border: 1px solid #ef4444;
+    color: #7f1d1d;
+}
+
+a {
+    color: #2563eb;
+    text-decoration: none;
+    font-weight: 600;
+}
+
+a:hover {
+    text-decoration: underline;
+}

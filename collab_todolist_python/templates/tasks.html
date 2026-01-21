@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>Collaborative To-Do List</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <h1>Collaborative To-Do List</h1>
+  <p>Active user: <strong>{{ current_user }}</strong></p>
+
+  {% with messages = get_flashed_messages(with_categories=true) %}
+    {% if messages %}
+      {% for category, message in messages %}
+        <div class="msg {{ category }}">{{ message }}</div>
+      {% endfor %}
+    {% endif %}
+  {% endwith %}
+
+  <div class="row">
+    <div class="box">
+      <h2>Users</h2>
+
+      <form method="post" action="{{ url_for('add_user') }}">
+        <label>Add user</label>
+        <input name="username" placeholder="e.g., arun" required />
+        <button type="submit">Add</button>
+      </form>
+
+      <form method="post" action="{{ url_for('select_user') }}">
+        <label>Select active user</label>
+        <select name="username" required>
+          {% for u in users %}
+            <option value="{{ u }}" {% if u == current_user %}selected{% endif %}>{{ u }}</option>
+          {% endfor %}
+        </select>
+        <button type="submit">Select</button>
+      </form>
+    </div>
+
+    <div class="box">
+      <h2>Add Task</h2>
+      <form method="post" action="{{ url_for('add_task') }}">
+        <label>Title</label>
+        <input name="title" required />
+
+        <label>Category</label>
+        <input name="category" required />
+
+        <label>Assigned to</label>
+        <select name="assigned_to" required>
+          {% for u in users %}
+            <option value="{{ u }}" {% if u == current_user %}selected{% endif %}>{{ u }}</option>
+          {% endfor %}
+        </select>
+
+        <label>Description (optional)</label>
+        <input name="description" />
+
+        <button type="submit">Add Task</button>
+      </form>
+    </div>
+
+    <div class="box">
+      <h2>Filters</h2>
+      <form method="get" action="{{ url_for('tasks_page') }}">
+        <label>View</label>
+        <select name="view">
+          <option value="all" {% if filters.view == "all" %}selected{% endif %}>All</option>
+          <option value="mine" {% if filters.view == "mine" %}selected{% endif %}>Mine (active user)</option>
+        </select>
+
+        <label>User (optional)</label>
+        <select name="user">
+          <option value="">(any)</option>
+          {% for u in users %}
+            <option value="{{ u }}" {% if filters.user == u %}selected{% endif %}>{{ u }}</option>
+          {% endfor %}
+        </select>
+
+        <label>Category (optional)</label>
+        <input name="category" value="{{ filters.category or '' }}" />
+
+        <label>Status (optional)</label>
+        <select name="status">
+          <option value="">(any)</option>
+          <option value="pending" {% if filters.status == "pending" %}selected{% endif %}>pending</option>
+          <option value="completed" {% if filters.status == "completed" %}selected{% endif %}>completed</option>
+        </select>
+
+        <button type="submit">Apply</button>
+        <a href="{{ url_for('tasks_page') }}">Reset</a>
+      </form>
+    </div>
+  </div>
+
+  <h2>Tasks</h2>
+
+  {% if tasks %}
+    <table>
+      <thead>
+        <tr>
+          <th>ID</th>
+          <th>Status</th>
+          <th>Assigned</th>
+          <th>Category</th>
+          <th>Title</th>
+          <th>Updated</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for t in tasks %}
+          <tr>
+            <td>{{ t.task_id }}</td>
+            <td>{{ t.status }}</td>
+            <td>{{ t.assigned_to }}</td>
+            <td>{{ t.category }}</td>
+            <td>
+              <div><strong>{{ t.title }}</strong></div>
+              {% if t.description %}
+                <div>{{ t.description }}</div>
+              {% endif %}
+            </td>
+            <td>{{ t.updated_at }}</td>
+            <td>
+              {% if t.status != "completed" %}
+                <form class="inline" method="post" action="{{ url_for('complete_task') }}">
+                  <input type="hidden" name="task_id" value="{{ t.task_id }}">
+                  <button type="submit">Complete</button>
+                </form>
+              {% else %}
+                <form class="inline" method="post" action="{{ url_for('reopen_task') }}">
+                  <input type="hidden" name="task_id" value="{{ t.task_id }}">
+                  <button type="submit">Reopen</button>
+                </form>
+              {% endif %}
+
+              <form class="inline" method="post" action="{{ url_for('remove_task') }}">
+                <input type="hidden" name="task_id" value="{{ t.task_id }}">
+                <button type="submit" onclick="return confirm('Remove task {{ t.task_id }}?')">Remove</button>
+              </form>
+            </td>
+          </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  {% else %}
+    <p>No tasks found for the selected filters.</p>
+  {% endif %}
+</body>
+</html>
