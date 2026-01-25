@@ -1,4 +1,4 @@
-# Collaborative To-Do List Application
+# Collaborative To-Do List Application (Java CLI-based Application)
 
 A thread-safe, multi-user command-line task management system built in Java. This application demonstrates object-oriented programming principles, concurrent access handling, and robust task management features.
 
