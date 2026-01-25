@@ -270,7 +270,7 @@ This project demonstrates:
 
 ## Requirements
 
-- **Java Version**: 11 or higher (uses `List.toList()` from Java 16, can be changed to `.collect(Collectors.toList())` for Java 11)
+- **Java Version**: 11 or higher
 - **Memory**: Minimal (all data stored in memory)
 - **Dependencies**: None (uses only Java standard library)
 
