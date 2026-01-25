@@ -1,4 +1,5 @@
 import java.util.*;
+import java.util.stream.Collectors;
 import java.util.concurrent.*;
 import java.util.concurrent.locks.*;
 import java.time.LocalDateTime;
@@ -210,7 +211,7 @@ class TaskManager {
         try {
             return tasks.values().stream()
                     .filter(t -> t.getAssignedTo().equals(username))
-                    .toList();
+                    .collect(Collectors.toList());
         } finally {
             lock.readLock().unlock();
         }
@@ -221,7 +222,7 @@ class TaskManager {
         try {
             return tasks.values().stream()
                     .filter(t -> t.getCategory() == category)
-                    .toList();
+                    .collect(Collectors.toList());
         } finally {
             lock.readLock().unlock();
         }
@@ -232,7 +233,7 @@ class TaskManager {
         try {
             return tasks.values().stream()
                     .filter(t -> t.getStatus() == status)
-                    .toList();
+                    .collect(Collectors.toList());
         } finally {
             lock.readLock().unlock();
         }
@@ -350,19 +351,40 @@ public class toDo {
             
             displayMenu();
             int choice = getIntInput("Enter choice: ");
-            
+    
             switch (choice) {
-                case 1 -> addTask();
-                case 2 -> viewMyTasks();
-                case 3 -> viewAllTasks();
-                case 4 -> updateTaskStatus();
-                case 5 -> removeTask();
-                case 6 -> viewTasksByCategory();
-                case 7 -> viewTasksByStatus();
-                case 8 -> viewUsers();
-                case 9 -> logout();
-                case 0 -> running = false;
-                default -> System.out.println("Invalid choice!");
+                case 1:
+                    addTask();
+                    break;
+                case 2:
+                    viewMyTasks();
+                    break;
+                case 3:
+                    viewAllTasks();
+                    break;
+                case 4:
+                    updateTaskStatus();
+                    break;
+                case 5:
+                    removeTask();
+                    break;
+                case 6:
+                    viewTasksByCategory();
+                    break;
+                case 7:
+                    viewTasksByStatus();
+                    break;
+                case 8:
+                    viewUsers();
+                    break;
+                case 9:
+                    logout();
+                    break;
+                case 0:
+                    running = false;
+                    break;
+                default:
+                    System.out.println("Invalid choice!");
             }
             
             System.out.println();
