@@ -1,193 +1,164 @@
-# Collaborative To-Do List Application (Python Web App)
+# Collaborative To-Do List Application (Python Web-Based)
 
-A multi-user, web-based collaborative to-do list built with Python. This application focuses on clean separation of concerns, practical CRUD workflows, and a simple UI for managing tasks across users.
+This project is the **Python implementation** of a Collaborative To-Do List developed for the *Advanced Programming Languages* group project. The application runs locally as a **web-based application (localhost)** using Flask and provides multi-user task management with safe concurrent access to shared data.
 
-
+The Python version focuses on dynamic typing, rapid development, and request-level concurrency handling in a web environment.
 
 ---
 
 ## Features
 
 ### Core Functionality
-- **Multi-user support** - multiple users can create and manage tasks
-- **Task management (CRUD)** - create, view, update, and delete tasks
-- **User assignment** - assign tasks to specific users
-- **Status tracking** - PENDING, IN_PROGRESS, COMPLETED
-- **Categorization** - WORK, PERSONAL, SHOPPING, URGENT, OTHER
-- **Filtering** - view tasks by user, category, and status
+- Multi-user support (add users and select an active user)
+- Task creation, update, and removal
+- Task assignment to specific users
+- Task categorization
+- Task status tracking (**pending** and **completed**)
+- User-specific task views (“All Tasks” and “My Tasks”)
+- Persistent data storage across application restarts
+- Thread-safe access to shared task data
 
-### Typical Web Workflow
-- Create tasks from a form
-- View lists (all tasks, my tasks, filters)
-- Update status from the UI
-- Delete tasks with confirmation
+### Task Operations
+- Add tasks with title, category, assigned user, and optional description
+- Mark tasks as completed or reopen them
+- Remove tasks from the system
+- Filter tasks by user, category, and status
+- Track task creation and last update timestamps
 
 ---
 
-## Tech Stack
+## Technical Overview
 
-- **Language:** Python 3.x
-- **Framework:** Flask (typical for lightweight web CRUD apps)
-- **Templates:** Jinja2 (Flask default)
-- **Data storage:** In-memory (for demo) or SQLite (recommended for persistence)
+### Application Design
+- **Flask Web Application** – Handles HTTP requests and renders the web interface
+- **Service Layer** – Centralizes business logic for users and tasks
+- **Task Model** – Represents task data with unique IDs and timestamps
+- **JSON Storage** – Persists users and tasks in a local file
 
+### Concurrency Handling
+- All reads and writes to the JSON data file are protected using a **re-entrant lock (`RLock`)**
+- This prevents race conditions when multiple users interact with the application at the same time
+- Write operations are serialized to ensure data consistency
+
+### Data Representation
+```
+ToDoService
+├── JSON Storage (users, tasks, next_task_id)
+├── RLock (thread synchronization)
+└── Task list (in-memory representation)
+
+Task
+├── task_id
+├── title
+├── category
+├── assigned_to
+├── description (optional)
+├── status (pending / completed)
+├── created_at
+└── updated_at
+```
 
 ---
 
 ## Getting Started
 
 ### Prerequisites
-- **Python 3.10+** (recommended)
-- `pip` installed
-- (Optional) `venv` for virtual environments
+- Python 3.x
+- Flask
+- Web browser
 
-### Installation
+### Installation and Execution
 
-1. **Clone the repository**
-   ```bash
-   git clone https://github.com/arungyaw/Group_Project_Collaborative_To_Do_List.git
-   cd Group_Project_Collaborative_To_Do_List
-   ```
-
-2. **Create and activate a virtual environment (optional)**
-   - Windows (PowerShell):
-     ```bash
-     python -m venv .venv
-     .\.venv\Scripts\Activate.ps1
-     ```
-   - macOS / Linux:
-     ```bash
-     python3 -m venv .venv
-     source .venv/bin/activate
-     ```
-
-3. **Install dependencies**
+1. Install dependencies:
    ```bash
    pip install -r requirements.txt
    ```
 
----
+2. Run the application:
+   ```bash
+   python app.py
+   ```
 
-## Running the App
-
-### Option A: Flask (recommended)
-
-If your entry point is `app.py`:
-```bash
-flask --app app run
-```
-
-If your entry point is `main.py`:
-```bash
-flask --app main run
-```
-
-By default, Flask runs at:
-- `http://127.0.0.1:5000`
-
-### Option B: Direct Python execution
-```bash
-python app.py
-```
+3. Open a browser and navigate to:
+   ```
+   http://127.0.0.1:5000
+   ```
 
 ---
 
-## Configuration
-
-### Environment Variables (common)
-- **Windows (PowerShell)**
-  ```bash
-  $env:FLASK_ENV="development"
-  $env:FLASK_DEBUG="1"
-  ```
-- **macOS / Linux**
-  ```bash
-  export FLASK_ENV=development
-  export FLASK_DEBUG=1
-  ```
-
----
-
-## Project Structure (Typical)
+## File Structure
 
 ```
-python_app/
-├── app.py                # Flask app entry point
-├── requirements.txt
-├── templates/            # HTML templates (Jinja2)
-│   ├── index.html
-│   ├── tasks.html
-│   └── ...
-├── static/               # CSS/JS/images
-│   ├── styles.css
-│   └── ...
-└── src/
-    ├── models.py         # Task/User models
-    ├── routes.py         # Web routes/controllers
-    └── storage.py        # In-memory/SQLite storage layer
+.
+├── app.py                  # Flask application entry point
+├── requirements.txt        # Python dependencies
+├── README.md               # Project documentation
+├── todo_app/
+│   ├── __init__.py         # Package marker
+│   ├── models.py           # User and Task data models
+│   ├── storage.py          # Thread-safe JSON persistence layer
+│   └── service.py          # Business logic for users and tasks
+├── templates/
+│   └── tasks.html          # Web interface template
+├── static/
+│   └── style.css           # Application styling
+└── data/
+    └── todo_data.json      # Persistent application data (auto-created)
 ```
 
 ---
 
-## Troubleshooting (Common Errors)
+## Usage
 
-### 1) `ModuleNotFoundError: No module named 'flask'`
-**Cause:** Dependencies are not installed in the active environment.
+### User Management
+- Add new users through the web interface
+- Select an active user to view user-specific tasks
 
-**Fix:**
-```bash
-pip install -r requirements.txt
-```
-Also confirm you activated the venv:
-- Windows: `.\.venv\Scripts\Activate.ps1`
-- macOS/Linux: `source .venv/bin/activate`
+### Task Management
+- Create tasks with required fields (title, category, assigned user)
+- Update task status between pending and completed
+- Remove tasks when no longer needed
 
----
-
-### 2) `python: command not found` (macOS/Linux)
-**Cause:** Your system uses `python3` instead of `python`.
-
-**Fix:**
-```bash
-python3 --version
-python3 -m venv .venv
-source .venv/bin/activate
-python3 app.py
-```
+### Views and Filtering
+- View all tasks in the system
+- View only tasks assigned to the active user
+- Filter tasks by category
+- Filter tasks by status
 
 ---
 
-### 3) `Address already in use` (Port 5000 busy)
-**Cause:** Another process is using port 5000.
+## Data Persistence
 
-**Fix (run on another port):**
-```bash
-flask --app app run --port 5001
+All application data is stored locally in:
+```
+data/todo_data.json
 ```
 
----
+This file persists:
+- User accounts
+- Task data and metadata
+- Auto-incrementing task ID counter
 
-### 4) Templates not found (`TemplateNotFound: ...`)
-**Cause:** Flask cannot locate your `templates/` directory (usually due to incorrect working directory).
-
-**Fix:**
-- Run the app from the project root, or
-- Ensure templates are in a folder named exactly `templates/` at the expected level.
+Data remains available across application restarts unless the file is deleted.
 
 ---
 
-## Future Enhancements
-- [ ] SQLite persistence (tasks survive restarts)
-- [ ] Authentication (login, sessions, role-based access)
-- [ ] Task priorities and due dates
-- [ ] Search + sort + pagination
-- [ ] Audit log (who changed what and when)
-- [ ] REST API endpoints for integration
+## Thread Safety
+
+- Read operations (viewing and filtering tasks) are safely handled
+- Write operations (adding, updating, removing tasks and users) are synchronized using a lock
+- This ensures consistent behavior during concurrent access in a web environment
+
+---
+
+## Notes
+
+- Task IDs may not start at 1 if the application has been run previously
+- To reset the application state, delete `data/todo_data.json` and restart the app
+- This application is intended for **academic demonstration purposes**
 
 ---
 
 ## License
-Open source for educational use.
 
-## Contributing
-Issues and pull requests are welcome. Keep changes small and well-documented.
+Academic use only.
