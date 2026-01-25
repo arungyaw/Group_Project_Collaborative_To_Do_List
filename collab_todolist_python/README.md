@@ -1,95 +1,65 @@
-# Collaborative To-Do List Application (Python Web-Based)
+# Collaborative To-Do List Application (Python Web-Based Application)
 
-This project is the **Python implementation** of a Collaborative To-Do List developed for the *Advanced Programming Languages* group project. The application runs locally as a **web-based application (localhost)** using Flask and provides multi-user task management with safe concurrent access to shared data.
-
-The Python version focuses on dynamic typing, rapid development, and request-level concurrency handling in a web environment.
+A thread-safe, multi-user **web-based** task management system built in Python using Flask.  
+This application demonstrates dynamic typing, layered application design, concurrent access handling,
+and robust task management features through a localhost web interface.
 
 ---
 
 ## Features
 
 ### Core Functionality
-- Multi-user support (add users and select an active user)
-- Task creation, update, and removal
-- Task assignment to specific users
-- Task categorization
-- Task status tracking (**pending** and **completed**)
-- User-specific task views (“All Tasks” and “My Tasks”)
-- Persistent data storage across application restarts
-- Thread-safe access to shared task data
+- **Multi-user support** – Multiple users can interact with the application through the web UI
+- **Task management** – Create, update, delete, and organize tasks
+- **User assignment** – Assign tasks to specific users
+- **Status tracking** – Track tasks through **PENDING** and **COMPLETED** states
+- **Categorization** – Organize tasks using user-defined categories
+- **Concurrent access** – Thread-safe operations allow multiple users to interact safely
 
 ### Task Operations
-- Add tasks with title, category, assigned user, and optional description
-- Mark tasks as completed or reopen them
+- Add new tasks with title, description, category, and assignee
+- Update task status (pending ↔ completed)
 - Remove tasks from the system
-- Filter tasks by user, category, and status
-- Track task creation and last update timestamps
+- View tasks filtered by user, category, or status
+- Track task creation and modification timestamps
 
 ---
 
-## Technical Overview
+## Technical Highlights
 
 ### Application Design
-- **Flask Web Application** – Handles HTTP requests and renders the web interface
-- **Service Layer** – Centralizes business logic for users and tasks
-- **Task Model** – Represents task data with unique IDs and timestamps
-- **JSON Storage** – Persists users and tasks in a local file
+- **Task Model** – Encapsulates task data with unique ID generation and timestamp tracking
+- **User Model** – Represents system users identified by username
+- **Service Layer** – Central coordinator for all task-related business logic
+- **Flask Routes** – Handle HTTP requests and connect the web UI to backend logic
 
-### Concurrency Handling
-- All reads and writes to the JSON data file are protected using a **re-entrant lock (`RLock`)**
-- This prevents race conditions when multiple users interact with the application at the same time
-- Write operations are serialized to ensure data consistency
+### Concurrency Features
+- **Re-entrant Lock (`RLock`)** – Ensures thread-safe access to shared JSON data
+- **Serialized Write Operations** – Prevents race conditions during concurrent updates
+- **Request-Level Concurrency** – Supports overlapping user actions in a web environment
 
-### Data Representation
+### Data Structures
 ```
 ToDoService
 ├── JSON Storage (users, tasks, next_task_id)
 ├── RLock (thread synchronization)
-└── Task list (in-memory representation)
+└── In-memory task list
 
 Task
-├── task_id
-├── title
+├── task_id (auto-generated)
+├── title, description
+├── status (PENDING / COMPLETED)
 ├── category
 ├── assigned_to
-├── description (optional)
-├── status (pending / completed)
-├── created_at
-└── updated_at
+└── created_at, updated_at (timestamps)
 ```
-
----
-
-## Getting Started
-
-### Prerequisites
-- Python 3.x
-- Flask
-- Web browser
-
-### Installation and Execution
-
-1. Install dependencies:
-   ```bash
-   pip install -r requirements.txt
-   ```
-
-2. Run the application:
-   ```bash
-   python app.py
-   ```
-
-3. Open a browser and navigate to:
-   ```
-   http://127.0.0.1:5000
-   ```
 
 ---
 
 ## File Structure
 
 ```
-.
+collab_todolist_python/
 ├── app.py                  # Flask application entry point
 ├── requirements.txt        # Python dependencies
 ├── README.md               # Project documentation
@@ -108,35 +78,92 @@ Task
 
 ---
 
+## Getting Started
+
+### Prerequisites
+- Python 3.x
+- Flask
+- Web browser
+
+### Installation
+
+1. Clone or download the repository
+   ```bash
+   git clone https://github.com/arungyaw/Group_Project_Collaborative_To_Do_List.git
+   cd Group_Project_Collaborative_To_Do_List
+   ```
+
+2. Install dependencies
+   ```bash
+   pip install -r requirements.txt
+   ```
+
+3. Run the application
+   ```bash
+   python app.py
+   ```
+
+4. Open the application in a browser
+   ```
+   http://127.0.0.1:5000
+   ```
+
+---
+
 ## Usage
 
+### First Run
+On first run, the application initializes with a default user.
+Additional users can be added using the web interface.
+
 ### User Management
-- Add new users through the web interface
-- Select an active user to view user-specific tasks
+- Add new users through the **Users** section
+- Select an active user to enable user-specific task views
 
 ### Task Management
-- Create tasks with required fields (title, category, assigned user)
-- Update task status between pending and completed
+- Create tasks with:
+  - Title
+  - Category
+  - Assigned user
+  - Optional description
+- Update task status using **Complete** or **Reopen**
 - Remove tasks when no longer needed
 
-### Views and Filtering
+### Filtering and Views
 - View all tasks in the system
-- View only tasks assigned to the active user
+- View tasks assigned to the active user (“My Tasks”)
 - Filter tasks by category
-- Filter tasks by status
+- Filter tasks by status (pending or completed)
+
+---
+
+## Example Workflow
+
+**Adding a Task:**
+1. Select an active user
+2. Enter task details in the Add Task form
+3. Submit the form to create the task
+
+**Updating Task Status:**
+1. Locate the task in the task list
+2. Click **Complete** to mark it completed
+3. Click **Reopen** to move it back to pending
+
+**Filtering Tasks:**
+- Use the filter panel to narrow tasks by user, category, or status
 
 ---
 
 ## Data Persistence
 
-All application data is stored locally in:
+All application data is stored in a local JSON file:
 ```
 data/todo_data.json
 ```
 
 This file persists:
-- User accounts
-- Task data and metadata
+- Registered users
+- Tasks and metadata
 - Auto-incrementing task ID counter
 
 Data remains available across application restarts unless the file is deleted.
@@ -145,17 +172,38 @@ Data remains available across application restarts unless the file is deleted.
 
 ## Thread Safety
 
-- Read operations (viewing and filtering tasks) are safely handled
-- Write operations (adding, updating, removing tasks and users) are synchronized using a lock
-- This ensures consistent behavior during concurrent access in a web environment
+### Read Operations
+- Viewing tasks
+- Filtering tasks
+- Listing users
+
+### Write Operations
+- Adding users
+- Adding tasks
+- Updating task status
+- Removing tasks
+
+All write operations are synchronized using a lock to prevent data corruption.
 
 ---
 
-## Notes
+## Learning Objectives
 
-- Task IDs may not start at 1 if the application has been run previously
-- To reset the application state, delete `data/todo_data.json` and restart the app
-- This application is intended for **academic demonstration purposes**
+This project demonstrates:
+- Python web application design using Flask
+- Safe shared-state access using locks
+- File-based data persistence
+- Dynamic typing and rapid development
+- Separation of concerns via layered architecture
+- Practical concurrency handling in a web environment
+
+---
+
+## Requirements
+
+- **Python Version**: 3.x
+- **Execution Environment**: Localhost
+- **Dependencies**: Flask only
 
 ---
 
